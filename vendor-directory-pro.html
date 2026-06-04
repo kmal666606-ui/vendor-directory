@@ -663,66 +663,135 @@ async function fetchGST(mode){
   const gstInput = mode==='add' ? 'f_gst' : 'e_gst';
   const gst = gv(gstInput);
   const statusEl = mode==='add' ? qel('gstStatus') : null;
+  const btn = mode==='add' ? qel('gstFetchBtn') : null;
 
   if(gst.length!==15){
     toast('GST number 15 digits ka hona chahiye!','error');
     return;
   }
 
-  // Extract info from GST number itself
+  // Fallback: extract from GST number itself
   const stateCode = gst.substring(0,2);
   const pan = gst.substring(2,12);
   const stateName = GST_STATES[stateCode] || 'Unknown State';
+  const entityType = getEntityType(gst.charAt(12));
 
-  // Show loading
-  if(statusEl){ statusEl.className='gst-status'; statusEl.style.display='none'; }
+  // Show loading state
+  if(statusEl){ statusEl.style.display='none'; }
+  if(btn){ btn.textContent='Loading...'; btn.classList.add('loading'); btn.disabled=true; }
   toast('GST details fetch ho rahi hain...','info');
 
-  // Try real API first
   try {
-    const res = await fetch(`https://sheet.best/api/sheets/gst-lookup?gst=${gst}`, {signal: AbortSignal.timeout(3000)});
-    // If API fails, fall through to manual extraction
-  } catch(e) {}
+    // AppyFlow GST API
+    const API_KEY = 'c5709a86e675121a062fd49c8e52e425e0b75d314de52c74e90e52f83bd04694';
+    const url = `https://appyflow.in/api/verifyGST?gstNo=${gst}&key_secret=${API_KEY}`;
 
-  // Smart extraction from GST number format
-  // GST = StateCode(2) + PAN(10) + Entity(1) + Z + Checksum
-  const entityType = getEntityType(gst.charAt(12));
-  const regYear = getRegYear(pan);
-
-  if(mode==='add'){
-    // Auto-fill fields
-    sv('f_pan', pan);
-    sv('f_gst_name', ''); // Can't get name without paid API
-    sv('f_gst_state', stateName);
-    sv('f_gst_type', entityType);
-    sv('f_gst_status', 'Active');
-    sv('f_city', stateName.split('&')[0].trim());
-
-    // Mark auto-filled fields
-    ['f_gst_state','f_gst_type','f_gst_status'].forEach(id=>{
-      const el=qel(id); if(el){ el.classList.add('auto-filled'); }
+    const res = await fetch(url, {
+      method: 'GET',
+      headers: { 'Content-Type': 'application/json' }
     });
-    qel('f_pan').classList.add('auto-filled');
 
-    if(statusEl){
-      statusEl.innerHTML=`✅ GST Valid — State: <strong>${stateName}</strong> | PAN: <strong>${pan}</strong> | Type: <strong>${entityType}</strong>`;
-      statusEl.className='gst-status ok';
+    const data = await res.json();
+
+    if(data && data.taxpayerInfo){
+      const info = data.taxpayerInfo;
+
+      // Build full address from pradr
+      const addr = info.pradr?.addr || {};
+      const addressParts = [
+        addr.bno, addr.st, addr.loc, addr.dst, addr.stcd, addr.pncd
+      ].filter(Boolean);
+      const fullAddress = addressParts.join(', ');
+
+      const businessName = info.tradeNam || info.lgnm || '';
+      const legalName   = info.lgnm || '';
+      const bizType     = info.ctb || entityType;
+      const status      = info.sts || 'Active';
+      const regDate     = info.rgdt || '';
+      const stateFromAPI = addr.stcd || stateName;
+      const city        = addr.dst || addr.loc || stateFromAPI;
+
+      if(mode==='add'){
+        sv('f_pan', pan);
+        sv('f_name', businessName || legalName);
+        sv('f_gst_name', legalName || businessName);
+        sv('f_gst_state', stateFromAPI);
+        sv('f_gst_type', bizType);
+        sv('f_gst_status', status);
+        sv('f_city', city);
+        sv('f_address', fullAddress);
+
+        // Green highlight on auto-filled fields
+        ['f_name','f_pan','f_gst_name','f_gst_state','f_gst_type','f_gst_status','f_city','f_address'].forEach(id=>{
+          const el=qel(id);
+          if(el && el.value){ el.classList.add('auto-filled'); }
+        });
+
+        if(statusEl){
+          statusEl.innerHTML=`
+            ✅ <strong>${businessName||legalName}</strong> — ${bizType} &nbsp;|&nbsp;
+            📍 ${stateFromAPI} &nbsp;|&nbsp;
+            Status: <strong style="color:var(--green)">${status}</strong>
+            ${regDate ? `&nbsp;|&nbsp; Registered: ${regDate}` : ''}
+          `;
+          statusEl.className='gst-status ok';
+        }
+        toast(`✅ GST Verified! Business: ${businessName||legalName}`, 'success');
+
+      } else {
+        // Edit mode
+        sv('e_pan', pan);
+        sv('e_gst_name', legalName||businessName);
+        sv('e_gst_state', stateFromAPI);
+        sv('e_gst_type', bizType);
+        sv('e_city', city);
+        sv('e_address', fullAddress);
+        if(qel('e_name') && !qel('e_name').value) sv('e_name', businessName||legalName);
+        toast(`✅ GST Verified! ${businessName||legalName} — ${stateFromAPI}`, 'success');
+      }
+
+    } else {
+      // API returned error or no data — use local extraction
+      throw new Error(data?.message || 'No data from API');
     }
-    toast(`GST verified! State: ${stateName} — PAN auto-filled ✓`,'success');
-  } else {
-    sv('e_pan', pan);
-    sv('e_gst_state', stateName);
-    sv('e_gst_type', entityType);
-    sv('e_gst_name', '');
-    toast(`GST verified! State: ${stateName}`, 'success');
+
+  } catch(err) {
+    console.warn('GST API error:', err.message);
+    // Fallback to local GST number extraction
+    if(mode==='add'){
+      sv('f_pan', pan);
+      sv('f_gst_state', stateName);
+      sv('f_gst_type', entityType);
+      sv('f_gst_status', 'Active');
+      sv('f_city', stateName);
+      ['f_pan','f_gst_state','f_gst_type','f_gst_status'].forEach(id=>{
+        const el=qel(id); if(el) el.classList.add('auto-filled');
+      });
+      if(statusEl){
+        statusEl.innerHTML=`⚠️ API se connect nahi hua — State: <strong>${stateName}</strong> | PAN: <strong>${pan}</strong> aur naam manually bharo`;
+        statusEl.className='gst-status err';
+      }
+      toast(`State aur PAN fill hua — Naam manually enter karein`, 'info');
+    } else {
+      sv('e_pan', pan);
+      sv('e_gst_state', stateName);
+      sv('e_gst_type', entityType);
+      toast(`State: ${stateName} — Naam manually enter karein`, 'info');
+    }
+  } finally {
+    if(btn){ btn.textContent='Fetch →'; btn.classList.remove('loading'); btn.disabled=false; }
   }
 }
 
 function getEntityType(char){
-  const map={'1':'Proprietorship','2':'Partnership','3':'HUF','4':'Company','5':'AOP/BOI','6':'Trust','7':'Govt Dept','8':'Local Authority','9':'PSU','A':'AOP/BOI','B':'LLP','C':'Company','F':'Firm','G':'Govt','H':'HUF','L':'Local Body','J':'AJP','T':'Trust'};
+  const map={
+    '1':'Proprietorship','2':'Partnership','3':'HUF','4':'Company',
+    '5':'AOP/BOI','6':'Trust','7':'Govt Dept','8':'Local Authority',
+    '9':'PSU','A':'AOP/BOI','B':'LLP','C':'Company','F':'Firm',
+    'G':'Govt','H':'HUF','L':'Local Body','J':'AJP','T':'Trust'
+  };
   return map[char] || 'Business Entity';
 }
-function getRegYear(pan){ return ''; }
 
 // ── CRUD ──
 function addVendor(){
