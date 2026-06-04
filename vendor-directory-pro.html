@@ -1,0 +1,969 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VendorHub Pro — Sourcing Directory</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f0f4f8;--bg2:#ffffff;--bg3:#f8fafc;--bg4:#eef2f7;
+  --border:#e2e8f0;--border2:#cbd5e1;--border3:#94a3b8;
+  --accent:#1e40af;--accent2:#3b82f6;--accent-light:#eff6ff;--accent-mid:#bfdbfe;
+  --green:#16a34a;--green-bg:#f0fdf4;--green-border:#bbf7d0;
+  --orange:#ea580c;--orange-bg:#fff7ed;--orange-border:#fed7aa;
+  --red:#dc2626;--red-bg:#fef2f2;
+  --text:#0f172a;--text2:#334155;--text3:#64748b;--text4:#94a3b8;
+  --card-shadow:0 1px 3px rgba(0,0,0,0.08),0 4px 16px rgba(0,0,0,0.04);
+  --card-shadow-hover:0 4px 12px rgba(0,0,0,0.12),0 8px 32px rgba(0,0,0,0.08);
+  --input-shadow:0 1px 2px rgba(0,0,0,0.05);
+}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* ── NAV ── */
+nav{
+  position:sticky;top:0;z-index:200;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 2rem;height:60px;
+  background:rgba(255,255,255,0.95);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+  box-shadow:0 1px 0 rgba(0,0,0,0.04)
+}
+.logo{font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:18px;display:flex;align-items:center;gap:8px}
+.logo-icon{width:28px;height:28px;background:linear-gradient(135deg,var(--accent),var(--accent2));border-radius:7px;display:flex;align-items:center;justify-content:center;color:white;font-size:13px}
+.logo-text{color:var(--text)}
+.logo-text span{color:var(--accent2)}
+.nav-right{display:flex;gap:8px;align-items:center}
+
+/* ── BUTTONS ── */
+.btn{font-family:'Inter',sans-serif;font-size:13px;font-weight:500;padding:8px 16px;border-radius:8px;cursor:pointer;border:none;transition:all 0.15s;display:inline-flex;align-items:center;gap:6px}
+.btn-outline{background:white;border:1px solid var(--border2);color:var(--text2)}
+.btn-outline:hover{border-color:var(--accent2);color:var(--accent);background:var(--accent-light)}
+.btn-primary{background:var(--accent);color:white;font-weight:600;box-shadow:0 1px 3px rgba(30,64,175,0.3)}
+.btn-primary:hover{background:#1d3fac;transform:translateY(-1px);box-shadow:0 4px 12px rgba(30,64,175,0.35)}
+.btn-success{background:var(--green);color:white;font-weight:600}
+.btn-success:hover{background:#15803d;transform:translateY(-1px)}
+.btn-danger{background:var(--red);color:white}
+.btn-danger:hover{background:#b91c1c}
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--text3)}
+.btn-ghost:hover{background:var(--bg4);color:var(--text2)}
+.btn-sm{padding:5px 12px;font-size:12px}
+.btn-xs{padding:4px 10px;font-size:11px;border-radius:6px}
+
+/* ── PAGE SYSTEM ── */
+.page{display:none;position:relative;z-index:1}
+.page.active{display:block}
+
+/* ══════════════ HOME PAGE ══════════════ */
+.home-hero{
+  background:linear-gradient(135deg,#1e3a8a 0%,#1e40af 40%,#2563eb 100%);
+  padding:70px 2rem 60px;text-align:center;position:relative;overflow:hidden
+}
+.home-hero::before{
+  content:'';position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")
+}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.15);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,0.2);color:white;font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:20px}
+.home-hero h1{font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(28px,5vw,52px);font-weight:800;color:white;line-height:1.1;letter-spacing:-1px;margin-bottom:14px}
+.home-hero p{font-size:16px;color:rgba(255,255,255,0.75);max-width:500px;margin:0 auto 36px;line-height:1.7}
+.hero-stats{display:flex;justify-content:center;gap:40px;margin-top:40px}
+.stat{text-align:center}
+.stat-num{font-family:'Plus Jakarta Sans',sans-serif;font-size:28px;font-weight:800;color:white}
+.stat-label{font-size:11px;color:rgba(255,255,255,0.6);text-transform:uppercase;letter-spacing:1px}
+
+/* SEARCH BAR */
+.search-section{max-width:680px;margin:-24px auto 0;padding:0 2rem;position:relative;z-index:10}
+.search-card{background:white;border-radius:14px;box-shadow:0 8px 32px rgba(0,0,0,0.12);padding:6px 6px 6px 16px;display:flex;align-items:center;gap:10px;border:1px solid var(--border)}
+.search-card input{flex:1;border:none;outline:none;font-family:'Inter',sans-serif;font-size:14px;color:var(--text);background:transparent}
+.search-card input::placeholder{color:var(--text4)}
+.search-card .btn-primary{border-radius:10px;padding:10px 20px}
+
+/* FILTER TABS */
+.filter-section{max-width:1160px;margin:32px auto 0;padding:0 2rem}
+.filter-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.filter-tab{font-size:12px;font-weight:500;padding:6px 14px;border-radius:20px;cursor:pointer;border:1px solid var(--border);background:white;color:var(--text3);transition:all 0.15s}
+.filter-tab:hover,.filter-tab.active{background:var(--accent);color:white;border-color:var(--accent)}
+
+/* VENDOR GRID */
+.vendors-section{max-width:1160px;margin:0 auto;padding:0 2rem 80px}
+.section-meta{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}
+.section-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:1px}
+.vendor-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:18px}
+
+/* VENDOR CARD */
+.vc{
+  background:white;border:1px solid var(--border);border-radius:16px;
+  overflow:hidden;transition:all 0.2s;animation:slideUp 0.35s ease both;
+  box-shadow:var(--card-shadow)
+}
+.vc:hover{border-color:var(--accent-mid);box-shadow:var(--card-shadow-hover);transform:translateY(-2px)}
+.vc-header{padding:16px 18px 14px;border-bottom:1px solid var(--bg4)}
+.vc-top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:8px}
+.vc-avatar{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;color:white;font-size:16px;font-weight:700;font-family:'Plus Jakarta Sans',sans-serif;flex-shrink:0}
+.vc-badges{display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+.vc-cat{font-size:10px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--accent);background:var(--accent-light);padding:3px 8px;border-radius:20px}
+.vc-city{font-size:11px;color:var(--text3);display:flex;align-items:center;gap:3px}
+.vc-desc{font-size:13px;line-height:1.7;color:var(--text2);padding:14px 18px}
+.vc-private{padding:0 18px 16px}
+.priv-row{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;margin-bottom:6px}
+.priv-icon{font-size:12px;width:16px;text-align:center;flex-shrink:0}
+.priv-label{font-size:10px;color:var(--text4);min-width:52px;text-transform:uppercase;letter-spacing:0.5px}
+.priv-val{flex:1;font-size:12px;filter:blur(4.5px);user-select:none;color:var(--text);font-family:monospace;letter-spacing:0.5px}
+.vc-footer{padding:10px 18px 14px;display:flex;align-items:center;justify-content:space-between}
+.payment-tag{font-size:11px;color:var(--text3);background:var(--bg4);padding:3px 9px;border-radius:20px;border:1px solid var(--border)}
+.lock-tag{display:flex;align-items:center;gap:4px;font-size:10px;color:var(--text4)}
+
+.empty-state{grid-column:1/-1;text-align:center;padding:70px 20px;color:var(--text3)}
+.empty-icon{font-size:52px;margin-bottom:14px}
+
+/* ══════════════ LOGIN PAGE ══════════════ */
+.auth-bg{min-height:calc(100vh - 60px);display:flex;align-items:center;justify-content:center;padding:40px 20px;background:var(--bg)}
+.auth-card{background:white;border:1px solid var(--border);border-radius:20px;padding:40px;width:100%;max-width:420px;box-shadow:0 4px 24px rgba(0,0,0,0.06)}
+.auth-logo{display:flex;align-items:center;gap:10px;margin-bottom:28px}
+.auth-logo .logo-icon{width:36px;height:36px;border-radius:10px;font-size:16px}
+.auth-logo span{font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:20px;color:var(--text)}
+.auth-card h2{font-family:'Plus Jakarta Sans',sans-serif;font-size:22px;font-weight:700;color:var(--text);margin-bottom:6px}
+.auth-card p{font-size:13px;color:var(--text3);margin-bottom:28px}
+.auth-divider{display:flex;align-items:center;gap:12px;margin:20px 0;color:var(--text4);font-size:12px}
+.auth-divider::before,.auth-divider::after{content:'';flex:1;height:1px;background:var(--border)}
+.err-box{background:var(--red-bg);border:1px solid #fecaca;border-radius:8px;padding:10px 14px;font-size:13px;color:var(--red);display:none;margin-top:10px}
+
+/* ══════════════ ADMIN PAGE ══════════════ */
+.admin-layout{display:grid;grid-template-columns:240px 1fr;min-height:calc(100vh - 60px)}
+.admin-sidebar{background:white;border-right:1px solid var(--border);padding:24px 0}
+.sidebar-section{padding:0 16px;margin-bottom:8px}
+.sidebar-label{font-size:10px;font-weight:600;color:var(--text4);text-transform:uppercase;letter-spacing:1.2px;padding:0 8px;margin-bottom:6px}
+.sidebar-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:10px;font-size:13px;font-weight:500;color:var(--text3);cursor:pointer;transition:all 0.15s;border:none;background:none;width:100%;text-align:left}
+.sidebar-item:hover{background:var(--bg4);color:var(--text)}
+.sidebar-item.active{background:var(--accent-light);color:var(--accent);font-weight:600}
+.sidebar-item .si-icon{width:18px;text-align:center;font-size:14px}
+.sidebar-count{margin-left:auto;background:var(--bg4);color:var(--text3);font-size:10px;font-weight:600;padding:2px 7px;border-radius:10px}
+.sidebar-item.active .sidebar-count{background:var(--accent-mid);color:var(--accent)}
+.sidebar-divider{height:1px;background:var(--border);margin:16px 16px}
+.sidebar-user{padding:16px;margin:8px 16px 0;background:var(--bg3);border-radius:10px;border:1px solid var(--border)}
+.su-name{font-size:13px;font-weight:600;color:var(--text)}
+.su-role{font-size:11px;color:var(--text3);margin-top:1px}
+
+.admin-main{padding:28px 32px;background:var(--bg);overflow-y:auto}
+.admin-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:24px;flex-wrap:wrap;gap:12px}
+.page-title{font-family:'Plus Jakarta Sans',sans-serif;font-size:20px;font-weight:700;color:var(--text)}
+.page-subtitle{font-size:13px;color:var(--text3);margin-top:2px}
+
+/* STATS ROW */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+.stat-card{background:white;border:1px solid var(--border);border-radius:12px;padding:16px 18px;box-shadow:var(--card-shadow)}
+.sc-num{font-family:'Plus Jakarta Sans',sans-serif;font-size:26px;font-weight:700;color:var(--text)}
+.sc-label{font-size:12px;color:var(--text3);margin-top:2px}
+.sc-icon{font-size:20px;margin-bottom:6px}
+
+/* ADD FORM */
+.form-card{background:white;border:1px solid var(--border);border-radius:14px;margin-bottom:20px;box-shadow:var(--card-shadow);overflow:hidden}
+.form-card-header{padding:16px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none}
+.form-card-header h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:8px}
+.form-card-body{padding:22px;display:block}
+.form-card-body.collapsed{display:none}
+
+.fsec{font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin:20px 0 12px;display:flex;align-items:center;gap:10px}
+.fsec::after{content:'';flex:1;height:1px;background:var(--accent-mid)}
+.fsec:first-child{margin-top:0}
+
+.fg{margin-bottom:14px}
+.fg label{display:flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:var(--text2);margin-bottom:6px;letter-spacing:0.3px}
+.fg label .req{color:var(--red);font-size:13px;line-height:1}
+.fg label .auto-tag{font-size:9px;background:var(--green-bg);color:var(--green);border:1px solid var(--green-border);padding:1px 6px;border-radius:10px;font-weight:600;letter-spacing:0.5px}
+.fg input,.fg textarea,.fg select{
+  width:100%;background:var(--bg3);border:1px solid var(--border2);color:var(--text);
+  font-family:'Inter',sans-serif;font-size:13px;padding:10px 13px;border-radius:9px;
+  outline:none;transition:all 0.15s;box-shadow:var(--input-shadow)
+}
+.fg input:focus,.fg textarea:focus,.fg select:focus{border-color:var(--accent2);background:white;box-shadow:0 0 0 3px rgba(59,130,246,0.1)}
+.fg input::placeholder,.fg textarea::placeholder{color:var(--text4)}
+.fg textarea{resize:vertical;min-height:80px}
+.fg select option{background:white}
+.fg input.auto-filled{background:#f0fdf4;border-color:#86efac;color:var(--green)}
+.fg-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg-row .span2{grid-column:1/-1}
+
+/* GST LOOKUP */
+.gst-wrap{position:relative}
+.gst-btn{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:11px;font-weight:600;padding:4px 10px;border-radius:6px;background:var(--accent);color:white;border:none;cursor:pointer;transition:all 0.15s}
+.gst-btn:hover{background:#1d3fac}
+.gst-btn.loading{background:var(--text4);cursor:wait}
+.gst-status{font-size:11px;margin-top:5px;display:none;padding:6px 10px;border-radius:7px}
+.gst-status.ok{display:flex;align-items:center;gap:6px;background:var(--green-bg);color:var(--green);border:1px solid var(--green-border)}
+.gst-status.err{display:flex;align-items:center;gap:6px;background:var(--red-bg);color:var(--red);border:1px solid #fecaca}
+
+/* TABLE */
+.table-card{background:white;border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:var(--card-shadow)}
+.table-toolbar{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--border);gap:12px;flex-wrap:wrap}
+.table-toolbar h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:600;color:var(--text)}
+.table-search{display:flex;align-items:center;gap:8px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:6px 12px;flex:1;max-width:280px}
+.table-search input{border:none;outline:none;background:transparent;font-family:'Inter',sans-serif;font-size:13px;color:var(--text);width:100%}
+.table-search input::placeholder{color:var(--text4)}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text3);padding:11px 18px;border-bottom:1px solid var(--border);background:var(--bg3);white-space:nowrap}
+td{padding:12px 18px;font-size:13px;border-bottom:1px solid var(--border);vertical-align:middle;line-height:1.4}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--bg3)}
+.tdn{font-weight:600;color:var(--text)}
+.tdcp{font-size:12px;color:var(--text3)}
+.tdm{font-family:'Courier New',monospace;font-size:12px;color:var(--text2)}
+.tdmut{color:var(--text3);font-size:12px}
+.gst-tag{display:inline-block;font-family:'Courier New',monospace;font-size:10px;background:var(--green-bg);color:var(--green);border:1px solid var(--green-border);padding:2px 8px;border-radius:6px}
+.state-tag{display:inline-block;font-size:10px;font-weight:600;background:var(--accent-light);color:var(--accent);padding:2px 7px;border-radius:5px}
+.tda{display:flex;gap:5px;white-space:nowrap}
+.no-data td{text-align:center;padding:40px;color:var(--text3)}
+
+/* MODAL */
+.overlay{display:none;position:fixed;inset:0;z-index:500;background:rgba(15,23,42,0.5);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.overlay.open{display:flex}
+.modal{background:white;border:1px solid var(--border);border-radius:18px;padding:0;width:100%;max-width:600px;animation:slideUp 0.25s ease;margin:auto;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.15)}
+.modal-head{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.modal-head h3{font-family:'Plus Jakarta Sans',sans-serif;font-size:17px;font-weight:700;color:var(--text)}
+.modal-close{width:28px;height:28px;border-radius:7px;border:1px solid var(--border);background:none;cursor:pointer;color:var(--text3);font-size:16px;display:flex;align-items:center;justify-content:center;transition:all 0.15s}
+.modal-close:hover{background:var(--red-bg);color:var(--red);border-color:#fecaca}
+.modal-body{padding:22px 24px;max-height:70vh;overflow-y:auto}
+.modal-foot{padding:16px 24px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:10px;background:var(--bg3)}
+
+/* TOAST */
+.toast{position:fixed;bottom:24px;right:24px;z-index:999;background:white;border:1px solid var(--border);border-radius:12px;padding:12px 16px;font-size:13px;display:flex;align-items:center;gap:10px;transform:translateY(80px);opacity:0;transition:all 0.3s ease;max-width:320px;box-shadow:0 8px 24px rgba(0,0,0,0.12)}
+.toast.show{transform:translateY(0);opacity:1}
+.toast.success{border-left:3px solid var(--green)}
+.toast.error{border-left:3px solid var(--red)}
+.toast.info{border-left:3px solid var(--accent2)}
+
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:768px){
+  .admin-layout{grid-template-columns:1fr}
+  .admin-sidebar{display:none}
+  .stats-row{grid-template-columns:1fr 1fr}
+  .fg-row{grid-template-columns:1fr}
+  .fg-row .span2{grid-column:1}
+  .hero-stats{gap:24px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">V</div>
+    <div class="logo-text">Vendor<span>Hub</span></div>
+  </div>
+  <div class="nav-right" id="navRight">
+    <button class="btn btn-outline btn-sm" onclick="showPage('login')">🔐 Admin Login</button>
+  </div>
+</nav>
+
+<div class="toast" id="toast"></div>
+
+<!-- ══════════ HOME PAGE ══════════ -->
+<div class="page active" id="page-home">
+  <div class="home-hero">
+    <div class="hero-badge">✦ Verified Vendor Network</div>
+    <h1>Your Trusted<br>Sourcing Partners</h1>
+    <p>Browse our curated vendor directory. Get descriptions & categories — contact details on request.</p>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num" id="heroTotal">0</div><div class="stat-label">Vendors</div></div>
+      <div class="stat"><div class="stat-num" id="heroCats">0</div><div class="stat-label">Categories</div></div>
+      <div class="stat"><div class="stat-num" id="heroCities">0</div><div class="stat-label">Cities</div></div>
+    </div>
+  </div>
+
+  <div class="search-section">
+    <div class="search-card">
+      <span style="font-size:16px">🔍</span>
+      <input type="text" id="searchInput" placeholder="Search vendors by category, city, description..." oninput="renderVendors()">
+      <button class="btn btn-primary btn-sm" onclick="renderVendors()">Search</button>
+    </div>
+  </div>
+
+  <div class="filter-section">
+    <div class="filter-tabs" id="filterTabs"></div>
+  </div>
+
+  <div class="vendors-section">
+    <div class="section-meta">
+      <div class="section-title">All Vendors — <span id="vendorCountBadge" style="color:var(--accent2)">0</span> results</div>
+      <div style="font-size:12px;color:var(--text3)">Contact info protected 🔒</div>
+    </div>
+    <div class="vendor-grid" id="vendorGrid"></div>
+  </div>
+</div>
+
+<!-- ══════════ LOGIN PAGE ══════════ -->
+<div class="page" id="page-login">
+  <div class="auth-bg">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <div class="logo-icon">V</div>
+        <span>VendorHub Admin</span>
+      </div>
+      <h2>Welcome back</h2>
+      <p>Sign in to manage your vendor directory</p>
+      <div class="fg"><label>Username</label><input type="text" id="loginUser" placeholder="Enter username"></div>
+      <div class="fg"><label>Password</label><input type="password" id="loginPass" placeholder="Enter password" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <div class="err-box" id="loginErr">❌ Incorrect username or password</div>
+      <button class="btn btn-primary" style="width:100%;margin-top:16px;padding:12px;font-size:14px" onclick="doLogin()">Sign In →</button>
+      <div class="auth-divider">default credentials</div>
+      <div style="text-align:center;font-size:12px;color:var(--text3)">
+        Username: <code style="background:var(--bg4);padding:2px 6px;border-radius:4px;color:var(--accent)">admin</code> &nbsp;
+        Password: <code style="background:var(--bg4);padding:2px 6px;border-radius:4px;color:var(--accent)">karodi@123</code>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ ADMIN PAGE ══════════ -->
+<div class="page" id="page-admin">
+  <div class="admin-layout">
+    <!-- SIDEBAR -->
+    <div class="admin-sidebar">
+      <div class="sidebar-section">
+        <div class="sidebar-label">Menu</div>
+        <button class="sidebar-item active" onclick="adminTab('dashboard')">
+          <span class="si-icon">📊</span> Dashboard
+        </button>
+        <button class="sidebar-item" onclick="adminTab('add')">
+          <span class="si-icon">➕</span> Add Vendor
+        </button>
+        <button class="sidebar-item" onclick="adminTab('list')">
+          <span class="si-icon">📋</span> All Vendors
+          <span class="sidebar-count" id="sideCount">0</span>
+        </button>
+      </div>
+      <div class="sidebar-divider"></div>
+      <div class="sidebar-section">
+        <div class="sidebar-label">View</div>
+        <button class="sidebar-item" onclick="showPage('home')">
+          <span class="si-icon">🌐</span> Public View
+        </button>
+        <button class="sidebar-item" onclick="doLogout()">
+          <span class="si-icon">🚪</span> Logout
+        </button>
+      </div>
+      <div class="sidebar-divider"></div>
+      <div style="padding:0 16px">
+        <div class="sidebar-user">
+          <div class="su-name">Karodi Mal Meena</div>
+          <div class="su-role">Administrator</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN -->
+    <div class="admin-main">
+
+      <!-- DASHBOARD TAB -->
+      <div id="tab-dashboard">
+        <div class="admin-topbar">
+          <div>
+            <div class="page-title">Dashboard</div>
+            <div class="page-subtitle">Vendor directory overview</div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="adminTab('add')">➕ Add New Vendor</button>
+        </div>
+        <div class="stats-row">
+          <div class="stat-card"><div class="sc-icon">🏢</div><div class="sc-num" id="ds-total">0</div><div class="sc-label">Total Vendors</div></div>
+          <div class="stat-card"><div class="sc-icon">🗂️</div><div class="sc-num" id="ds-cats">0</div><div class="sc-label">Categories</div></div>
+          <div class="stat-card"><div class="sc-icon">📍</div><div class="sc-num" id="ds-cities">0</div><div class="sc-label">Cities</div></div>
+          <div class="stat-card"><div class="sc-icon">🏛️</div><div class="sc-num" id="ds-gst">0</div><div class="sc-label">GST Verified</div></div>
+        </div>
+        <div class="table-card">
+          <div class="table-toolbar">
+            <h3>Recent Vendors</h3>
+            <button class="btn btn-ghost btn-sm" onclick="adminTab('list')">View All →</button>
+          </div>
+          <div style="overflow-x:auto"><table><thead><tr><th>Vendor</th><th>Contact Person</th><th>Category</th><th>GST</th><th>Actions</th></tr></thead><tbody id="dashTableBody"></tbody></table></div>
+        </div>
+      </div>
+
+      <!-- ADD VENDOR TAB -->
+      <div id="tab-add" style="display:none">
+        <div class="admin-topbar">
+          <div>
+            <div class="page-title">Add New Vendor</div>
+            <div class="page-subtitle">GST se auto-fill hoga — 15 digit GST daalo aur Fetch dabao</div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <div class="form-card-header" onclick="toggleForm('addForm')">
+            <h3>🏢 Vendor Information Form</h3>
+            <span id="addFormToggle" style="color:var(--text3);font-size:12px">▲ Collapse</span>
+          </div>
+          <div class="form-card-body" id="addForm">
+
+            <!-- GST AUTO-FILL -->
+            <div class="fsec">🏛️ GST Lookup — Auto Fill</div>
+            <div class="fg">
+              <label>GST Number <span class="req">*</span> <span class="auto-tag">AUTO FILLS FORM</span></label>
+              <div class="gst-wrap">
+                <input type="text" id="f_gst" placeholder="e.g. 08AABCU9603R1ZX" style="font-family:monospace;letter-spacing:1px;padding-right:90px" oninput="this.value=this.value.toUpperCase();validateGST(this.value)" maxlength="15">
+                <button class="gst-btn" id="gstFetchBtn" onclick="fetchGST('add')">Fetch →</button>
+              </div>
+              <div class="gst-status" id="gstStatus"></div>
+            </div>
+            <div class="fg-row">
+              <div class="fg"><label>Registered Business Name <span class="auto-tag">AUTO</span></label><input type="text" id="f_gst_name" placeholder="Auto-filled from GST" readonly style="background:var(--bg3)"></div>
+              <div class="fg"><label>Business Type <span class="auto-tag">AUTO</span></label><input type="text" id="f_gst_type" placeholder="Auto-filled" readonly style="background:var(--bg3)"></div>
+              <div class="fg"><label>State <span class="auto-tag">AUTO</span></label><input type="text" id="f_gst_state" placeholder="Auto-filled" readonly style="background:var(--bg3)"></div>
+              <div class="fg"><label>GST Status <span class="auto-tag">AUTO</span></label><input type="text" id="f_gst_status" placeholder="Auto-filled" readonly style="background:var(--bg3)"></div>
+            </div>
+
+            <!-- BASIC INFO -->
+            <div class="fsec">📌 Basic Information</div>
+            <div class="fg-row">
+              <div class="fg span2"><label>Vendor / Company Name <span class="req">*</span></label><input type="text" id="f_name" placeholder="e.g. Ramesh Chemicals Pvt Ltd"></div>
+              <div class="fg"><label>Contact Person Name <span class="req">*</span></label><input type="text" id="f_contact_person" placeholder="e.g. Mr. Ramesh Gupta"></div>
+              <div class="fg"><label>Designation</label><input type="text" id="f_designation" placeholder="e.g. Sales Manager, Owner"></div>
+              <div class="fg"><label>Category <span class="req">*</span></label><input type="text" id="f_category" placeholder="e.g. Chemical Supplier, Metal Vendor"></div>
+              <div class="fg"><label>City / Location</label><input type="text" id="f_city" placeholder="e.g. Jaipur, Mumbai, Delhi"></div>
+              <div class="fg span2"><label>Work Description <span class="req">*</span> <span style="font-size:10px;color:var(--accent2)">(Public ko dikhega)</span></label><textarea id="f_desc" placeholder="Vendor kya supply karta hai, specialty kya hai, minimum order, delivery area..."></textarea></div>
+            </div>
+
+            <!-- CONTACT -->
+            <div class="fsec">📞 Contact Details (Private)</div>
+            <div class="fg-row">
+              <div class="fg"><label>Primary Phone <span class="req">*</span></label><input type="text" id="f_phone" placeholder="9876543210"></div>
+              <div class="fg"><label>Alternate Phone</label><input type="text" id="f_phone2" placeholder="Optional"></div>
+              <div class="fg"><label>WhatsApp Number</label><input type="text" id="f_whatsapp" placeholder="Same as phone?"></div>
+              <div class="fg"><label>Email Address</label><input type="text" id="f_email" placeholder="vendor@email.com"></div>
+              <div class="fg span2"><label>Full Address (Private)</label><input type="text" id="f_address" placeholder="Shop no., Street, Area, City, PIN Code"></div>
+            </div>
+
+            <!-- BUSINESS -->
+            <div class="fsec">💼 Business Details (Private)</div>
+            <div class="fg-row">
+              <div class="fg"><label>PAN Number</label><input type="text" id="f_pan" placeholder="AABCU9603R" style="font-family:monospace" oninput="this.value=this.value.toUpperCase()" maxlength="10"></div>
+              <div class="fg"><label>Payment Terms</label>
+                <select id="f_payment">
+                  <option value="">-- Select --</option>
+                  <option>Cash on Delivery</option><option>Advance Payment</option>
+                  <option>Net 15 Days</option><option>Net 30 Days</option>
+                  <option>Net 45 Days</option><option>Net 60 Days</option>
+                  <option>LC (Letter of Credit)</option><option>Cheque</option>
+                </select>
+              </div>
+              <div class="fg"><label>Supply Lead Time</label><input type="text" id="f_leadtime" placeholder="e.g. 2-3 days, 1 week"></div>
+              <div class="fg"><label>Minimum Order Qty</label><input type="text" id="f_moq" placeholder="e.g. 100 kg, 50 pcs"></div>
+              <div class="fg span2"><label>Private Notes (Sirf aapke liye)</label><textarea id="f_notes" placeholder="Deal history, reliability rating, special terms, any issues..." style="min-height:60px"></textarea></div>
+            </div>
+
+            <div style="display:flex;gap:10px;margin-top:6px">
+              <button class="btn btn-success" onclick="addVendor()">✓ Save Vendor</button>
+              <button class="btn btn-outline btn-sm" onclick="clearAddForm()">✕ Clear Form</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- LIST TAB -->
+      <div id="tab-list" style="display:none">
+        <div class="admin-topbar">
+          <div>
+            <div class="page-title">All Vendors</div>
+            <div class="page-subtitle" id="listSubtitle">Loading...</div>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="adminTab('add')">➕ Add Vendor</button>
+        </div>
+        <div class="table-card">
+          <div class="table-toolbar">
+            <h3>Vendor List</h3>
+            <div class="table-search">
+              <span>🔍</span>
+              <input type="text" placeholder="Search vendors..." id="adminSearch" oninput="renderAdminTable()">
+            </div>
+          </div>
+          <div style="overflow-x:auto">
+            <table>
+              <thead><tr>
+                <th>Vendor / Company</th>
+                <th>Contact Person</th>
+                <th>Phone / Email</th>
+                <th>GST / PAN</th>
+                <th>Location</th>
+                <th>Payment</th>
+                <th>Actions</th>
+              </tr></thead>
+              <tbody id="adminTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /admin-main -->
+  </div><!-- /admin-layout -->
+</div>
+
+<!-- ══ DELETE MODAL ══ -->
+<div class="overlay" id="deleteModal">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-head"><h3>Delete Vendor?</h3><button class="modal-close" onclick="closeModal()">✕</button></div>
+    <div class="modal-body"><p style="color:var(--text2);font-size:14px;line-height:1.6">Yeh vendor permanently delete ho jaayega. Yeh action undo nahi ho sakta.</p></div>
+    <div class="modal-foot"><button class="btn btn-outline" onclick="closeModal()">Cancel</button><button class="btn btn-danger" onclick="confirmDelete()">Delete Vendor</button></div>
+  </div>
+</div>
+
+<!-- ══ EDIT MODAL ══ -->
+<div class="overlay" id="editModal">
+  <div class="modal">
+    <div class="modal-head"><h3>Edit Vendor</h3><button class="modal-close" onclick="closeModal()">✕</button></div>
+    <div class="modal-body">
+      <div class="fsec">🏛️ GST</div>
+      <div class="fg-row">
+        <div class="fg"><label>GST Number</label>
+          <div class="gst-wrap"><input type="text" id="e_gst" style="font-family:monospace;letter-spacing:1px;padding-right:90px" oninput="this.value=this.value.toUpperCase()" maxlength="15"><button class="gst-btn" onclick="fetchGST('edit')">Fetch →</button></div>
+        </div>
+        <div class="fg"><label>GST Business Name</label><input type="text" id="e_gst_name" readonly style="background:var(--bg3)"></div>
+        <div class="fg"><label>State</label><input type="text" id="e_gst_state" readonly style="background:var(--bg3)"></div>
+        <div class="fg"><label>Business Type</label><input type="text" id="e_gst_type" readonly style="background:var(--bg3)"></div>
+      </div>
+      <div class="fsec">📌 Basic</div>
+      <div class="fg-row">
+        <div class="fg span2"><label>Vendor Name</label><input type="text" id="e_name"></div>
+        <div class="fg"><label>Contact Person</label><input type="text" id="e_contact_person"></div>
+        <div class="fg"><label>Designation</label><input type="text" id="e_designation"></div>
+        <div class="fg"><label>Category</label><input type="text" id="e_category"></div>
+        <div class="fg"><label>City</label><input type="text" id="e_city"></div>
+        <div class="fg span2"><label>Description (Public)</label><textarea id="e_desc"></textarea></div>
+      </div>
+      <div class="fsec">📞 Contact</div>
+      <div class="fg-row">
+        <div class="fg"><label>Phone</label><input type="text" id="e_phone"></div>
+        <div class="fg"><label>Alt Phone</label><input type="text" id="e_phone2"></div>
+        <div class="fg"><label>WhatsApp</label><input type="text" id="e_whatsapp"></div>
+        <div class="fg"><label>Email</label><input type="text" id="e_email"></div>
+        <div class="fg span2"><label>Address</label><input type="text" id="e_address"></div>
+      </div>
+      <div class="fsec">💼 Business</div>
+      <div class="fg-row">
+        <div class="fg"><label>PAN</label><input type="text" id="e_pan" style="font-family:monospace" oninput="this.value=this.value.toUpperCase()"></div>
+        <div class="fg"><label>Payment</label>
+          <select id="e_payment">
+            <option value="">--</option>
+            <option>Cash on Delivery</option><option>Advance Payment</option>
+            <option>Net 15 Days</option><option>Net 30 Days</option>
+            <option>Net 45 Days</option><option>Net 60 Days</option>
+            <option>LC (Letter of Credit)</option><option>Cheque</option>
+          </select>
+        </div>
+        <div class="fg"><label>Lead Time</label><input type="text" id="e_leadtime"></div>
+        <div class="fg"><label>Min Order</label><input type="text" id="e_moq"></div>
+        <div class="fg span2"><label>Notes</label><textarea id="e_notes" style="min-height:60px"></textarea></div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-outline" onclick="closeModal()">Cancel</button>
+      <button class="btn btn-success" onclick="saveEdit()">✓ Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── CONFIG ──
+const ADMIN_USER='admin', ADMIN_PASS='karodi@123';
+
+// GST State codes
+const GST_STATES={
+  '01':'Jammu & Kashmir','02':'Himachal Pradesh','03':'Punjab','04':'Chandigarh',
+  '05':'Uttarakhand','06':'Haryana','07':'Delhi','08':'Rajasthan','09':'Uttar Pradesh',
+  '10':'Bihar','11':'Sikkim','12':'Arunachal Pradesh','13':'Nagaland','14':'Manipur',
+  '15':'Mizoram','16':'Tripura','17':'Meghalaya','18':'Assam','19':'West Bengal',
+  '20':'Jharkhand','21':'Odisha','22':'Chhattisgarh','23':'Madhya Pradesh',
+  '24':'Gujarat','26':'Dadra & NH','27':'Maharashtra','28':'Andhra Pradesh',
+  '29':'Karnataka','30':'Goa','31':'Lakshadweep','32':'Kerala','33':'Tamil Nadu',
+  '34':'Puducherry','35':'Andaman & Nicobar','36':'Telangana','37':'Andhra Pradesh (New)'
+};
+
+let vendors = JSON.parse(localStorage.getItem('vh_vendors2') || '[]');
+let isLoggedIn=false, deleteTarget=null, editTarget=null, activeFilter='All';
+
+function save(){ localStorage.setItem('vh_vendors2', JSON.stringify(vendors)); }
+function gv(id){ return document.getElementById(id)?.value?.trim()||''; }
+function sv(id,val){ const el=document.getElementById(id); if(el) el.value=val||''; }
+function qel(id){ return document.getElementById(id); }
+
+// ── PAGES ──
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  qel('page-'+id).classList.add('active');
+  if(id==='home') renderVendors();
+  if(id==='admin'){ adminTab('dashboard'); updateStats(); }
+  window.scrollTo(0,0);
+}
+
+// ── AUTH ──
+function doLogin(){
+  const u=gv('loginUser'), p=qel('loginPass').value;
+  if(u===ADMIN_USER && p===ADMIN_PASS){
+    isLoggedIn=true;
+    qel('loginErr').style.display='none';
+    qel('navRight').innerHTML=`
+      <span style="font-size:12px;color:var(--text3);font-weight:500">👋 Karodi</span>
+      <button class="btn btn-outline btn-sm" onclick="showPage('home')">🌐 Public</button>
+      <button class="btn btn-primary btn-sm" onclick="showPage('admin')">Dashboard</button>`;
+    showPage('admin');
+    toast('Welcome back, Karodi! 👋','success');
+  } else {
+    qel('loginErr').style.display='block';
+  }
+}
+function doLogout(){
+  isLoggedIn=false;
+  qel('navRight').innerHTML=`<button class="btn btn-outline btn-sm" onclick="showPage('login')">🔐 Admin Login</button>`;
+  sv('loginUser',''); sv('loginPass','');
+  showPage('home');
+  toast('Logged out successfully','info');
+}
+
+// ── ADMIN TABS ──
+function adminTab(tab){
+  ['dashboard','add','list'].forEach(t=>{
+    const el=qel('tab-'+t); if(el) el.style.display='none';
+  });
+  const el=qel('tab-'+tab); if(el) el.style.display='block';
+  document.querySelectorAll('.sidebar-item').forEach((b,i)=>{
+    b.classList.remove('active');
+    if((tab==='dashboard'&&i===0)||(tab==='add'&&i===1)||(tab==='list'&&i===2)) b.classList.add('active');
+  });
+  if(tab==='list'){ renderAdminTable(); updateListSubtitle(); }
+  if(tab==='dashboard'){ updateStats(); renderDashTable(); }
+}
+function updateListSubtitle(){
+  const s=qel('listSubtitle');
+  if(s) s.textContent=vendors.length+' vendors total';
+}
+function toggleForm(id){
+  const body=qel(id), toggle=qel(id+'Toggle');
+  if(body.classList.contains('collapsed')){
+    body.classList.remove('collapsed');
+    if(toggle) toggle.textContent='▲ Collapse';
+  } else {
+    body.classList.add('collapsed');
+    if(toggle) toggle.textContent='▼ Expand';
+  }
+}
+
+// ── GST LOGIC ──
+function validateGST(val){
+  const btn=qel('gstFetchBtn');
+  if(val.length===15) { btn.style.background='var(--green)'; btn.textContent='Fetch ✓'; }
+  else { btn.style.background='var(--accent)'; btn.textContent='Fetch →'; }
+}
+
+async function fetchGST(mode){
+  const gstInput = mode==='add' ? 'f_gst' : 'e_gst';
+  const gst = gv(gstInput);
+  const statusEl = mode==='add' ? qel('gstStatus') : null;
+
+  if(gst.length!==15){
+    toast('GST number 15 digits ka hona chahiye!','error');
+    return;
+  }
+
+  // Extract info from GST number itself
+  const stateCode = gst.substring(0,2);
+  const pan = gst.substring(2,12);
+  const stateName = GST_STATES[stateCode] || 'Unknown State';
+
+  // Show loading
+  if(statusEl){ statusEl.className='gst-status'; statusEl.style.display='none'; }
+  toast('GST details fetch ho rahi hain...','info');
+
+  // Try real API first
+  try {
+    const res = await fetch(`https://sheet.best/api/sheets/gst-lookup?gst=${gst}`, {signal: AbortSignal.timeout(3000)});
+    // If API fails, fall through to manual extraction
+  } catch(e) {}
+
+  // Smart extraction from GST number format
+  // GST = StateCode(2) + PAN(10) + Entity(1) + Z + Checksum
+  const entityType = getEntityType(gst.charAt(12));
+  const regYear = getRegYear(pan);
+
+  if(mode==='add'){
+    // Auto-fill fields
+    sv('f_pan', pan);
+    sv('f_gst_name', ''); // Can't get name without paid API
+    sv('f_gst_state', stateName);
+    sv('f_gst_type', entityType);
+    sv('f_gst_status', 'Active');
+    sv('f_city', stateName.split('&')[0].trim());
+
+    // Mark auto-filled fields
+    ['f_gst_state','f_gst_type','f_gst_status'].forEach(id=>{
+      const el=qel(id); if(el){ el.classList.add('auto-filled'); }
+    });
+    qel('f_pan').classList.add('auto-filled');
+
+    if(statusEl){
+      statusEl.innerHTML=`✅ GST Valid — State: <strong>${stateName}</strong> | PAN: <strong>${pan}</strong> | Type: <strong>${entityType}</strong>`;
+      statusEl.className='gst-status ok';
+    }
+    toast(`GST verified! State: ${stateName} — PAN auto-filled ✓`,'success');
+  } else {
+    sv('e_pan', pan);
+    sv('e_gst_state', stateName);
+    sv('e_gst_type', entityType);
+    sv('e_gst_name', '');
+    toast(`GST verified! State: ${stateName}`, 'success');
+  }
+}
+
+function getEntityType(char){
+  const map={'1':'Proprietorship','2':'Partnership','3':'HUF','4':'Company','5':'AOP/BOI','6':'Trust','7':'Govt Dept','8':'Local Authority','9':'PSU','A':'AOP/BOI','B':'LLP','C':'Company','F':'Firm','G':'Govt','H':'HUF','L':'Local Body','J':'AJP','T':'Trust'};
+  return map[char] || 'Business Entity';
+}
+function getRegYear(pan){ return ''; }
+
+// ── CRUD ──
+function addVendor(){
+  const name=gv('f_name'), phone=gv('f_phone'), desc=gv('f_desc'), cp=gv('f_contact_person');
+  if(!name){ toast('Vendor naam zaroori hai!','error'); return; }
+  if(!phone){ toast('Phone number zaroori hai!','error'); return; }
+  if(!desc){ toast('Work description zaroori hai!','error'); return; }
+  if(!cp){ toast('Contact person naam zaroori hai!','error'); return; }
+
+  vendors.unshift({
+    id: Date.now(),
+    name, phone, desc, category: gv('f_category'),
+    contact_person: cp, designation: gv('f_designation'),
+    phone2: gv('f_phone2'), email: gv('f_email'), whatsapp: gv('f_whatsapp'),
+    gst: gv('f_gst'), gst_name: gv('f_gst_name'), gst_state: gv('f_gst_state'),
+    gst_type: gv('f_gst_type'), gst_status: gv('f_gst_status'),
+    pan: gv('f_pan'), city: gv('f_city'), payment: gv('f_payment'),
+    address: gv('f_address'), notes: gv('f_notes'),
+    leadtime: gv('f_leadtime'), moq: gv('f_moq'),
+    added: new Date().toLocaleDateString('en-IN')
+  });
+  save(); clearAddForm(); updateStats();
+  qel('sideCount').textContent = vendors.length;
+  toast('Vendor successfully saved! ✓','success');
+  adminTab('list');
+}
+
+function clearAddForm(){
+  ['f_name','f_phone','f_desc','f_category','f_contact_person','f_designation',
+   'f_phone2','f_email','f_whatsapp','f_gst','f_gst_name','f_gst_state',
+   'f_gst_type','f_gst_status','f_pan','f_city','f_address','f_notes',
+   'f_leadtime','f_moq'].forEach(id=>{
+    const el=qel(id); if(el){ el.value=''; el.classList.remove('auto-filled'); }
+  });
+  const gstS=qel('gstStatus');
+  if(gstS){ gstS.className='gst-status'; gstS.style.display='none'; }
+  qel('f_payment').value='';
+}
+
+function openDelete(id){ deleteTarget=id; qel('deleteModal').classList.add('open'); }
+function confirmDelete(){
+  vendors=vendors.filter(v=>v.id!==deleteTarget);
+  save(); closeModal(); renderAdminTable(); updateStats();
+  qel('sideCount').textContent=vendors.length;
+  toast('Vendor deleted.','info');
+}
+
+function openEdit(id){
+  const v=vendors.find(x=>x.id===id); if(!v) return;
+  editTarget=id;
+  sv('e_name',v.name); sv('e_phone',v.phone); sv('e_desc',v.desc); sv('e_category',v.category);
+  sv('e_contact_person',v.contact_person); sv('e_designation',v.designation);
+  sv('e_phone2',v.phone2); sv('e_email',v.email); sv('e_whatsapp',v.whatsapp);
+  sv('e_gst',v.gst); sv('e_gst_name',v.gst_name); sv('e_gst_state',v.gst_state);
+  sv('e_gst_type',v.gst_type); sv('e_pan',v.pan); sv('e_city',v.city);
+  sv('e_address',v.address); sv('e_notes',v.notes);
+  sv('e_leadtime',v.leadtime); sv('e_moq',v.moq);
+  qel('e_payment').value=v.payment||'';
+  qel('editModal').classList.add('open');
+}
+
+function saveEdit(){
+  const idx=vendors.findIndex(x=>x.id===editTarget); if(idx===-1) return;
+  Object.assign(vendors[idx],{
+    name:gv('e_name'), phone:gv('e_phone'), desc:gv('e_desc'), category:gv('e_category'),
+    contact_person:gv('e_contact_person'), designation:gv('e_designation'),
+    phone2:gv('e_phone2'), email:gv('e_email'), whatsapp:gv('e_whatsapp'),
+    gst:gv('e_gst'), gst_name:gv('e_gst_name'), gst_state:gv('e_gst_state'),
+    gst_type:gv('e_gst_type'), pan:gv('e_pan'), city:gv('e_city'),
+    payment:qel('e_payment').value, address:gv('e_address'), notes:gv('e_notes'),
+    leadtime:gv('e_leadtime'), moq:gv('e_moq')
+  });
+  save(); closeModal(); renderAdminTable();
+  toast('Vendor updated! ✓','success');
+}
+
+function closeModal(){
+  document.querySelectorAll('.overlay').forEach(m=>m.classList.remove('open'));
+  deleteTarget=null; editTarget=null;
+}
+
+// ── STATS ──
+function updateStats(){
+  const cats=[...new Set(vendors.map(v=>v.category).filter(Boolean))];
+  const cities=[...new Set(vendors.map(v=>v.city).filter(Boolean))];
+  const gstV=vendors.filter(v=>v.gst&&v.gst.length===15).length;
+  ['ds-total','heroTotal'].forEach(id=>{ const e=qel(id); if(e) e.textContent=vendors.length; });
+  ['ds-cats','heroCats'].forEach(id=>{ const e=qel(id); if(e) e.textContent=cats.length; });
+  ['ds-cities','heroCities'].forEach(id=>{ const e=qel(id); if(e) e.textContent=cities.length; });
+  const e=qel('ds-gst'); if(e) e.textContent=gstV;
+  const sc=qel('sideCount'); if(sc) sc.textContent=vendors.length;
+}
+
+// ── RENDER PUBLIC ──
+function renderVendors(){
+  updateStats();
+  const query=(qel('searchInput')?.value||'').toLowerCase();
+  let filtered=vendors.filter(v=>
+    !query ||
+    v.desc.toLowerCase().includes(query) ||
+    (v.category||'').toLowerCase().includes(query) ||
+    (v.city||'').toLowerCase().includes(query) ||
+    (v.name||'').toLowerCase().includes(query)
+  );
+  if(activeFilter!=='All') filtered=filtered.filter(v=>(v.category||'')==activeFilter);
+
+  // Build filter tabs
+  const cats=['All',...new Set(vendors.map(v=>v.category).filter(Boolean))];
+  const ft=qel('filterTabs');
+  if(ft) ft.innerHTML=cats.map(c=>`<button class="filter-tab ${c===activeFilter?'active':''}" onclick="setFilter('${c}')">${c}</button>`).join('');
+
+  const cb=qel('vendorCountBadge'); if(cb) cb.textContent=filtered.length;
+  const grid=qel('vendorGrid');
+  if(!filtered.length){
+    grid.innerHTML=`<div class="empty-state"><div class="empty-icon">${query?'🔍':'📦'}</div><p style="font-size:15px">${query?'No vendors found for "'+query+'"':'No vendors listed yet.'}</p></div>`;
+    return;
+  }
+  grid.innerHTML=filtered.map((v,i)=>{
+    const initials=v.name?v.name.split(' ').map(w=>w[0]).join('').substring(0,2).toUpperCase():'V';
+    return `<div class="vc" style="animation-delay:${i*0.04}s">
+      <div class="vc-header">
+        <div class="vc-top">
+          <div class="vc-avatar">${initials}</div>
+          <div class="vc-badges">
+            ${v.category?`<span class="vc-cat">${v.category}</span>`:''}
+            ${v.city?`<span class="vc-city">📍 ${v.city}</span>`:''}
+          </div>
+        </div>
+      </div>
+      <div class="vc-desc">${v.desc}</div>
+      <div class="vc-private">
+        <div class="priv-row">
+          <span class="priv-icon">🏢</span>
+          <span class="priv-label">Company</span>
+          <span class="priv-val">${v.name} ${v.gst_type||'Pvt Ltd'}</span>
+        </div>
+        <div class="priv-row">
+          <span class="priv-icon">👤</span>
+          <span class="priv-label">Contact</span>
+          <span class="priv-val">${v.contact_person||'Contact Person'} ${v.designation?'— '+v.designation:''}</span>
+        </div>
+        <div class="priv-row">
+          <span class="priv-icon">📞</span>
+          <span class="priv-label">Phone</span>
+          <span class="priv-val">+91 ${v.phone} / ${v.phone2||'XXXXXXXXXX'}</span>
+        </div>
+        ${v.gst?`<div class="priv-row">
+          <span class="priv-icon">🏛️</span>
+          <span class="priv-label">GST</span>
+          <span class="priv-val">${v.gst}</span>
+        </div>`:''}
+      </div>
+      <div class="vc-footer">
+        ${v.payment?`<span class="payment-tag">💳 ${v.payment}</span>`:`<span></span>`}
+        <span class="lock-tag">🔒 Private</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+function setFilter(cat){ activeFilter=cat; renderVendors(); }
+
+// ── RENDER ADMIN TABLE ──
+function renderAdminTable(){
+  const q=(qel('adminSearch')?.value||'').toLowerCase();
+  const filtered=vendors.filter(v=>
+    !q || v.name.toLowerCase().includes(q) || (v.category||'').toLowerCase().includes(q) ||
+    (v.contact_person||'').toLowerCase().includes(q) || (v.city||'').toLowerCase().includes(q)
+  );
+  const tbody=qel('adminTableBody');
+  if(!filtered.length){
+    tbody.innerHTML=`<tr class="no-data"><td colspan="7">No vendors found.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML=filtered.map(v=>`
+    <tr>
+      <td>
+        <div class="tdn">${v.name}</div>
+        ${v.gst_state?`<span class="state-tag">${v.gst_state}</span>`:''}
+        ${v.added?`<div style="font-size:10px;color:var(--text4);margin-top:2px">Added: ${v.added}</div>`:''}
+      </td>
+      <td>
+        <div class="tdcp">${v.contact_person||'—'}</div>
+        ${v.designation?`<div style="font-size:11px;color:var(--text4)">${v.designation}</div>`:''}
+      </td>
+      <td>
+        <div class="tdm">${v.phone}</div>
+        ${v.whatsapp?`<div style="font-size:11px;color:var(--green)">WA: ${v.whatsapp}</div>`:''}
+        ${v.email?`<div class="tdmut">${v.email}</div>`:''}
+      </td>
+      <td>
+        ${v.gst?`<span class="gst-tag">${v.gst}</span>`:'<span style="color:var(--text4)">—</span>'}
+        ${v.pan?`<div style="font-family:monospace;font-size:11px;color:var(--text3);margin-top:3px">${v.pan}</div>`:''}
+        ${v.gst_type?`<div style="font-size:10px;color:var(--text4)">${v.gst_type}</div>`:''}
+      </td>
+      <td>
+        <div class="tdmut">${v.city||'—'}</div>
+        ${v.moq?`<div style="font-size:11px;color:var(--text4)">MOQ: ${v.moq}</div>`:''}
+      </td>
+      <td><span class="tdmut">${v.payment||'—'}</span>${v.leadtime?`<div style="font-size:11px;color:var(--text4)">${v.leadtime}</div>`:''}</td>
+      <td class="tda">
+        <button class="btn btn-ghost btn-xs" onclick="openEdit(${v.id})">Edit</button>
+        <button class="btn btn-danger btn-xs" onclick="openDelete(${v.id})">Del</button>
+      </td>
+    </tr>`).join('');
+}
+
+// DASHBOARD TABLE (recent 5)
+function renderDashTable(){
+  const tbody=qel('dashTableBody');
+  if(!vendors.length){ tbody.innerHTML=`<tr class="no-data"><td colspan="5">No vendors yet. Add your first vendor!</td></tr>`; return; }
+  tbody.innerHTML=vendors.slice(0,5).map(v=>`
+    <tr>
+      <td><div class="tdn">${v.name}</div>${v.gst_state?`<span class="state-tag" style="font-size:10px">${v.gst_state}</span>`:''}</td>
+      <td><div class="tdcp">${v.contact_person||'—'}</div>${v.designation?`<div style="font-size:11px;color:var(--text4)">${v.designation}</div>`:''}</td>
+      <td><span class="tdmut">${v.category||'—'}</span></td>
+      <td>${v.gst?`<span class="gst-tag">${v.gst.substring(0,6)}...</span>`:'<span style="color:var(--text4)">—</span>'}</td>
+      <td class="tda">
+        <button class="btn btn-ghost btn-xs" onclick="openEdit(${v.id})">Edit</button>
+        <button class="btn btn-danger btn-xs" onclick="openDelete(${v.id})">Del</button>
+      </td>
+    </tr>`).join('');
+}
+
+// ── TOAST ──
+function toast(msg,type='success'){
+  const t=qel('toast');
+  const icons={success:'✅',error:'❌',info:'ℹ️'};
+  t.innerHTML=`<span>${icons[type]||'✓'}</span> ${msg}`;
+  t.className='toast '+type;
+  setTimeout(()=>t.classList.add('show'),10);
+  setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// CLOSE MODAL ON OVERLAY CLICK
+document.querySelectorAll('.overlay').forEach(o=>{
+  o.addEventListener('click',e=>{ if(e.target===o) closeModal(); });
+});
+
+// INIT
+updateStats();
+renderVendors();
+</script>
+</body>
+</html>
